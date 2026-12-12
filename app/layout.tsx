@@ -17,11 +17,38 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Hytham Defrawy — Software Engineer",
+    default: "Hytham Defrawy — Full-Stack Software Developer",
     template: "%s | Hytham Defrawy",
   },
   description:
-    "Personal portfolio of Hytham Defrawy — full-stack software engineer (TypeScript, React, Node.js).",
+    "Portfolio of Hytham Defrawy (Haitham Eldafrawy) — Full-Stack Software Developer based in Mississauga, ON specializing in React, TypeScript, Next.js, Node.js, C#/.NET, and PostgreSQL.",
+  keywords: [
+    "Hytham Defrawy",
+    "Haitham Eldafrawy",
+    "Full-Stack Developer",
+    "Software Developer Mississauga",
+    "React Developer Toronto",
+    "TypeScript",
+    "Next.js",
+    "Node.js",
+    "C# .NET Developer",
+    "PostgreSQL",
+  ],
+  authors: [{ name: "Hytham Defrawy", url: "https://github.com/HaithamCa" }],
+  openGraph: {
+    title: "Hytham Defrawy — Full-Stack Software Developer",
+    description:
+      "Full-Stack Software Developer in Mississauga, ON. Explore live web applications, interactive case studies, and verified 5.0★ Riipen employer reviews.",
+    type: "website",
+    locale: "en_CA",
+    siteName: "Hytham Defrawy Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hytham Defrawy — Full-Stack Software Developer",
+    description:
+      "Full-Stack Software Developer in Mississauga, ON specializing in React, TypeScript, Node.js, C#/.NET, and PostgreSQL.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
