@@ -69,7 +69,7 @@ export default function ContactPage() {
             {/* Email */}
             <li>
               <a
-                href="mailto:hytham.defrawy@gmail.com"
+                href="mailto:hytham@hythink.ca"
                 className="group flex items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 <div className="flex min-w-0 items-center gap-4">
@@ -91,10 +91,10 @@ export default function ContactPage() {
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-[var(--foreground)]">
-                      Email
+                      Email (Zoho)
                     </p>
                     <p className="mt-0.5 truncate text-xs text-[var(--muted)] group-hover:text-[var(--accent)]">
-                      hytham.defrawy@gmail.com
+                      hytham@hythink.ca
                     </p>
                   </div>
                 </div>

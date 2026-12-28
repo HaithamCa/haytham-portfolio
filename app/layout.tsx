@@ -16,13 +16,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hythink.ca"),
   title: {
-    default: "Hytham Defrawy — Full-Stack Software Developer",
-    template: "%s | Hytham Defrawy",
+    default: "Hytham Defrawy — Full-Stack Software Developer | hythink.ca",
+    template: "%s | Hytham Defrawy (hythink.ca)",
   },
   description:
-    "Portfolio of Hytham Defrawy (Haitham Eldafrawy) — Full-Stack Software Developer based in Mississauga, ON specializing in React, TypeScript, Next.js, Node.js, C#/.NET, and PostgreSQL.",
+    "Official website of Hytham Defrawy (hythink.ca) — Full-Stack Software Developer based in Mississauga, ON specializing in React, TypeScript, Next.js, Node.js, C#/.NET, and PostgreSQL.",
   keywords: [
+    "hythink",
+    "hythink.ca",
     "Hytham Defrawy",
     "Haitham Eldafrawy",
     "Full-Stack Developer",
@@ -34,18 +37,19 @@ export const metadata: Metadata = {
     "C# .NET Developer",
     "PostgreSQL",
   ],
-  authors: [{ name: "Hytham Defrawy", url: "https://github.com/HaithamCa" }],
+  authors: [{ name: "Hytham Defrawy", url: "https://hythink.ca" }],
   openGraph: {
-    title: "Hytham Defrawy — Full-Stack Software Developer",
+    title: "Hytham Defrawy — Full-Stack Software Developer | hythink.ca",
     description:
       "Full-Stack Software Developer in Mississauga, ON. Explore live web applications, interactive case studies, and verified 5.0★ Riipen employer reviews.",
+    url: "https://hythink.ca",
     type: "website",
     locale: "en_CA",
-    siteName: "Hytham Defrawy Portfolio",
+    siteName: "Hythink — Hytham Defrawy",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hytham Defrawy — Full-Stack Software Developer",
+    title: "Hytham Defrawy — Full-Stack Software Developer | hythink.ca",
     description:
       "Full-Stack Software Developer in Mississauga, ON specializing in React, TypeScript, Node.js, C#/.NET, and PostgreSQL.",
   },

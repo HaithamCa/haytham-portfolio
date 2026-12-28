@@ -2,22 +2,52 @@
 
 import { useState } from "react";
 
+const ZOHO_EMAIL = "hytham@hythink.ca";
+
 export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "mailto">(
+    "idle"
+  );
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setStatus("sending");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.delivered) {
+        setStatus("sent");
+        setName("");
+        setEmail("");
+        setMessage("");
+        return;
+      }
+    } catch {
+      // Fallback to direct mailto if SMTP is not yet configured
+    }
+
     const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${name.trim() || "Visitor"}`
+      `Inquiry via hythink.ca from ${name.trim() || "Visitor"}`
     );
     const body = encodeURIComponent(
       `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
     );
-    window.location.href = `mailto:hytham.defrawy@gmail.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    window.location.href = `mailto:${ZOHO_EMAIL}?subject=${subject}&body=${body}`;
+    setStatus("mailto");
   };
 
   return (
@@ -29,10 +59,13 @@ export function ContactForm() {
         Send a Message
       </h2>
       <p className="mt-1 text-xs text-[var(--muted)]">
-        Fill out the form below to open a pre-addressed message directly to{" "}
-        <span className="font-mono text-[var(--foreground)]">
-          hytham.defrawy@gmail.com
-        </span>
+        Send a message directly to{" "}
+        <a
+          href={`mailto:${ZOHO_EMAIL}`}
+          className="font-mono text-[var(--accent)] hover:underline"
+        >
+          {ZOHO_EMAIL}
+        </a>
         .
       </p>
 
@@ -94,14 +127,20 @@ export function ContactForm() {
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <button
             type="submit"
-            className="inline-flex items-center justify-center rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            disabled={status === "sending"}
+            className="inline-flex items-center justify-center rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            Send Message
+            {status === "sending" ? "Sending..." : "Send Message"}
           </button>
 
-          {submitted && (
+          {status === "sent" && (
             <span className="text-xs font-medium text-emerald-400">
-              Opening your email client to send message...
+              Message sent to {ZOHO_EMAIL}!
+            </span>
+          )}
+          {status === "mailto" && (
+            <span className="text-xs font-medium text-emerald-400">
+              Opening your mail client to {ZOHO_EMAIL}...
             </span>
           )}
         </div>
