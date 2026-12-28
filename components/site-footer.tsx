@@ -44,9 +44,9 @@ export function SiteFooter() {
           {/* Social & Contact Icons */}
           <div className="flex items-center gap-2.5">
             <a
-              href="mailto:hytham@hythink.ca"
+              href="mailto:info@hythink.ca"
               aria-label="Email Hytham Defrawy"
-              title="hytham@hythink.ca"
+              title="info@hythink.ca"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <svg

@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
  * Zoho Mail Contact API Endpoint
  *
  * Uses Zoho Mail API when ZOHO_ACCESS_TOKEN & ZOHO_ACCOUNT_ID are configured,
- * or instructs the client form to fall back to mailto:hytham@hythink.ca.
+ * or instructs the client form to fall back to mailto:info@hythink.ca.
  */
 export async function POST(request: Request) {
   try {
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
 
     const zohoToken = process.env.ZOHO_MAIL_ACCESS_TOKEN;
     const zohoAccountId = process.env.ZOHO_MAIL_ACCOUNT_ID;
-    const zohoFromEmail = process.env.ZOHO_MAIL_USER || "hytham@hythink.ca";
+    const zohoFromEmail = process.env.ZOHO_MAIL_USER || "info@hythink.ca";
 
     if (zohoToken && zohoAccountId) {
       const zohoResponse = await fetch(

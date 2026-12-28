@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const ZOHO_EMAIL = "hytham@hythink.ca";
+const ZOHO_EMAIL = "info@hythink.ca";
 
 export function ContactForm() {
   const [name, setName] = useState("");
